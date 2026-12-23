@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAPTIC — Kijun Kim</title>
+  <meta name="description" content="HAPTIC — simulated robotic palpation: graph-GP stiffness mapping and active exploration on organ surfaces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <a class="back-link" href="../">← Kijun Kim</a>
+
+    <header class="detail-hero">
+      <h1>HAPTIC</h1>
+      <div class="meta">Machine Learning for Mechanical Engineering · team of 4 · team lead · Fall 2026</div>
+    </header>
+
+    <div class="detail-content">
+
+      <img class="detail-hero-img" src="https://raw.githubusercontent.com/StandardJun/haptic/main/docs/figs/hamlyn_final/stiffness_mapping_hamlyn_median.png"
+           alt="Stiffness map on a laparoscopic surface after 0–40 simulated presses">
+
+      <p>
+        <strong>H</strong>ierarchical <strong>A</strong>nomaly detection via <strong>P</strong>rior-guided
+        <strong>T</strong>actile <strong>I</strong>nference on <strong>C</strong>urved organs — a simulation
+        study of robotic palpation. With a small budget of probe presses, the robot maps the stiffness of an
+        organ surface and looks for a stiff lesion underneath. The question we tested: does a prior from
+        vision (which organ the camera sees, and its typical stiffness) let the robot find the lesion with
+        fewer presses?
+      </p>
+
+      <h3>Pipeline</h3>
+      <figure class="figure">
+        <img src="https://raw.githubusercontent.com/StandardJun/haptic/main/docs/figs/hamlyn_final/schematic_overview_hamlyn.png" alt="Pipeline: perception, contact physics, stiffness mapping, exploration">
+        <figcaption>Perception → contact physics (FEM) → stiffness mapping (graph GP) → exploration policy.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Perception</strong> — SegFormer organ segmentation on a laparoscopic frame, combined with literature stiffness values into a per-organ prior.</li>
+        <li><strong>Contact physics</strong> — quasi-static linear-elastic FEM of a tissue block; a Hertz fit of each force–indentation curve gives local stiffness.</li>
+        <li><strong>Stiffness mapping</strong> — hierarchical Gaussian process on the mesh graph (patient-level background plus a graph-Laplacian local term), giving a mean, an uncertainty and an anomaly probability per vertex.</li>
+        <li><strong>Exploration</strong> — a budget-aware policy that trades uncertainty against closeness to the lesion boundary.</li>
+      </ul>
+
+      <h3>Results</h3>
+      <p>
+        Two surfaces reconstructed from Hamlyn laparoscopic stereo videos, 48 scenes (32 with a lesion, 16
+        without), 3 seeds, 40 presses. Tissue, lesions and presses are simulated; only the surface shape and the
+        organ probabilities come from the video.
+      </p>
+      <ul>
+        <li>With 40 presses the lesion is recovered at <strong>Dice 0.78</strong>, with no false positives on the 16 lesion-free scenes.</li>
+        <li>The graph GP beats inverse-distance and nearest-neighbour interpolation once more than ~10 presses are available.</li>
+        <li>The organ-level prior <strong>did not help</strong>: it improves the map only before the first press, and a narrow literature prior that is wrong for the individual patient makes the map worse afterwards. A prior that says <em>where</em> to look would be the better direction.</li>
+      </ul>
+      <figure class="figure">
+        <img src="https://raw.githubusercontent.com/StandardJun/haptic/main/docs/figs/hamlyn_final/hamlyn_final_curves.png" alt="Dice and map error versus number of presses for each prior condition">
+        <figcaption>Detection (Dice) and map error versus number of presses, with and without the prior.</figcaption>
+      </figure>
+
+      <h3>Role</h3>
+      <p>
+        Team lead in a team of 4. Built the stiffness-mapping module (hierarchical graph GP), the shared baseline
+        and evaluation framework the other parts plugged into, the system integration, and the final evaluation.
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://github.com/StandardJun/haptic" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="../">← Back to profile</a>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Last updated: 2026-12-24</span>
+      <span>© 2026 Kijun Kim</span>
+    </footer>
+
+  </div>
+</body>
+</html>
