@@ -33,10 +33,16 @@
     <section id="about">
       <h2>About</h2>
       <p>
-        I'm an undergraduate at Seoul National University's Department of Mechanical Engineering,
-        working across mechatronics design and robotics research. Through SNU's UROP program at
-        <a href="#experience">RPM Lab</a> (advised by Prof. Ayoung Kim), I worked on a ground-truth
-        system for multi-sensor navigation on quadruped robots.
+        Hello! I'm Kijun, a mechanical engineering student at Seoul National University.
+        I'm interested in robotics, especially surgical robots, and in the perception and
+        optimization that make them work.
+      </p>
+      <p>
+        In 2026 I did a UROP at <a href="./projects/urop.html">RPM Lab</a> with Prof. Ayoung Kim,
+        estimating a legged robot's trajectory by matching its LiDAR scans to a laser-scanned map of
+        the building and solving for the path in a factor graph. In a course project,
+        <a href="./projects/haptic.html">HAPTIC</a>, I worked on robotic palpation: mapping tissue
+        stiffness from a few probe presses and choosing where to press next.
       </p>
     </section>
 
@@ -45,8 +51,11 @@
       <div class="entry">
         <div class="title">Seoul National University <span class="badge">B.S.</span></div>
         <div class="meta">Mar 2021 – Feb 2029 (expected)</div>
-        <div class="sub">Department of Mechanical Engineering, College of Engineering</div>
-        <div class="body">Interdisciplinary majors (from Mar 2027): Health Sciences and Technology (HST); Artificial Intelligence Semiconductor Engineering</div>
+        <ul class="degree-list">
+          <li><span>Mechanical Engineering</span><span class="note">major</span></li>
+          <li><span>Health Sciences and Technology (HST)</span><span class="note">interdisciplinary major, from 2027</span></li>
+          <li><span>AI Semiconductor Engineering</span><span class="note">interdisciplinary major, from 2027</span></li>
+        </ul>
       </div>
     </section>
 
@@ -54,32 +63,33 @@
       <h2>Research &amp; Experience</h2>
 
       <div class="entry">
-        <div class="title">UROP (Undergraduate Research Opportunities Program) — RPM Lab, SNU</div>
-        <div class="meta">Jun 2026 – Dec 2026</div>
-        <div class="sub">Advisor: Prof. Ayoung Kim · Mentor: Wooseong Yang</div>
+        <div class="title"><a href="./projects/urop.html">UROP, RPM Lab, SNU</a></div>
+        <div class="meta">Jun – Dec 2026</div>
+        <div class="sub">Undergraduate Research Opportunities Program · Advisor: Prof. Ayoung Kim · Mentor: Wooseong Yang</div>
         <div class="body">
-          Developed a per-sensor ground-truth acquisition system for navigation on the Spot quadruped
-          robot (LiDAR, IMU, camera, radar), built on PALoc prior-map localization.
+          Built a system that produces ground-truth trajectories for each sensor (LiDAR, IMU, camera,
+          radar) on a Boston Dynamics Spot, using a laser-scanned map of the building as the reference.
         </div>
       </div>
 
       <div class="entry">
-        <div class="title">Peer Tutor — <em>Statistics</em>, SNU</div>
-        <div class="meta">Sep 2026 – Dec 2026</div>
+        <div class="title">Peer Tutor, <em>Statistics</em>, SNU</div>
+        <div class="meta">Sep – Dec 2026</div>
         <div class="body">
-          Led a weekly 2-hour tutoring session: concept review, problem solving and Q&amp;A,
-          with materials I prepared each week.
+          Ran a weekly two-hour session: I prepared the week's summary notes, worked through problems
+          with students and answered their questions.
+          <a href="https://standardjun.github.io/stat-tutoring-2026-2/" target="_blank" rel="noopener">Session materials ↗</a>
         </div>
       </div>
 
       <div class="entry">
-        <div class="title">Undergraduate Teaching Assistant — <em>Introduction to Computing</em>, SNU</div>
+        <div class="title">Undergraduate Teaching Assistant, <em>Introduction to Computing</em>, SNU</div>
         <div class="meta">Mar – Jun 2026; Sep – Dec 2026</div>
-        <div class="body">Supported students in the computing fundamentals course over two semesters.</div>
+        <div class="body">Helped students in the introductory programming course for two semesters.</div>
       </div>
 
       <div class="entry">
-        <div class="title">Social Service Agent — welfare facility for children with disabilities</div>
+        <div class="title">Social Service Agent, welfare facility for children with disabilities</div>
         <div class="meta">Dec 2023 – Sep 2025</div>
         <div class="sub">Mandatory military service, completed.</div>
       </div>
@@ -89,15 +99,15 @@
       <h2>Honors &amp; Awards</h2>
       <ul class="compact">
         <li>
-          <span><strong>Finalist</strong>, 2027 Hyundai Mobis Robotics Challenge</span>
-          <span class="meta">Dec 2026</span>
+          <span><strong>Finalist</strong>, 2027 MOBIS Robotics Challenge (Hyundai Mobis), gripper design competition</span>
+          <span class="meta">Dec 2026 – Feb 2027</span>
         </li>
         <li>
-          <span><strong>Bronze Prize</strong>, 15th SNU College of Engineering Creative Design Festival — <a href="./projects/kih.html"><em>KIH: Keyboard In my Hand</em></a></span>
+          <span><strong>Bronze Prize</strong>, 15th SNU Creative Design Festival, College of Engineering, for <a href="./projects/kih.html"><em>KIH</em></a></span>
           <span class="meta">Sep 2026</span>
         </li>
         <li>
-          <span><strong>Grand Prize</strong>, SNU Mechatronics Competition — <a href="./projects/kih.html"><em>KIH: Keyboard In my Hand</em></a></span>
+          <span><strong>Grand Prize</strong>, SNU Mechatronics Competition, for <a href="./projects/kih.html"><em>KIH</em></a></span>
           <span class="meta">Dec 2025</span>
         </li>
       </ul>
@@ -108,80 +118,59 @@
       <div class="projects">
 
         <article class="project">
-          <img class="project-hero"
-               src="https://raw.githubusercontent.com/StandardJun/KIH-Keyboard-In-my-Hand/main/docs/images/glove_photo.png"
-               alt="KIH glove prototype">
-          <h3>
-            KIH: Keyboard In my Hand
-            <span class="meta">team lead · Grand Prize · Bronze Prize</span>
-          </h3>
-          <p>
-            A glove-type wearable Hangul keyboard: 16 tactile switches, sequential thumb-press input,
-            with repeated taps mirroring the 가획 principle of Hangul. In a 20-participant study, typing
-            speed rose from 2.3 to 10.6 WPM over 15 one-minute eyes-free trials. Extended to XR: the same
-            layout runs glove-free on camera hand tracking.
-          </p>
-          <div class="tags">
-            <span class="tag">Mechatronics</span>
-            <span class="tag">Wearable</span>
-            <span class="tag">Hangul IME</span>
-            <span class="tag">XR / Hand Tracking</span>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn-primary" href="./projects/kih.html">Details →</a>
-            <a class="btn" href="https://github.com/StandardJun/KIH-Keyboard-In-my-Hand" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-
-
-        <article class="project">
-          <img class="project-hero"
-               src="./images/urop_hero_card.png"
-               alt="System overview of the ground-truth pipeline">
-          <h3>
-            Ground Truth for a Legged Robot
-            <span class="meta">UROP · RPM Lab · Jun – Dec 2026</span>
-          </h3>
-          <p>
-            Per-sensor ground-truth trajectories for a Spot robot in multi-floor corridors, from a TLS prior map
-            (PALoc-based). Traced crashes to NaN LiDAR points, swapped in a FAST-LIVO2 front-end with a ROS 2
-            port, added floor-aware back-end guards, and validated against the TLS map and radar instead of
-            trajectory ground truth.
-          </p>
-          <div class="tags">
-            <span class="tag">SLAM</span>
-            <span class="tag">Factor Graph</span>
-            <span class="tag">LiDAR-Inertial</span>
-            <span class="tag">ROS 2</span>
-          </div>
-          <div class="btn-group">
-            <a class="btn btn-primary" href="./projects/urop.html">Details →</a>
+          <a class="project-thumb" href="./projects/urop.html"><img src="./images/urop_thumb.png" alt="Robot trajectory over the laser-scanned map of a corridor loop"></a>
+          <div class="project-body">
+            <h3>Ground Truth for a Legged Robot <span class="meta">UROP · 2026</span></h3>
+            <p>
+              Reference trajectories for a Spot robot in multi-floor corridors, built on PALoc. I found why
+              the pipeline crashed (NaN LiDAR points), replaced its odometry with FAST-LIVO2, ported it to
+              ROS 2, and stopped it from snapping onto the wrong floor on stairs.
+            </p>
+            <div class="tags">
+              <span class="tag">SLAM</span><span class="tag">Factor Graph</span><span class="tag">ROS 2</span>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="./projects/urop.html">Details →</a>
+              <a class="btn" href="https://github.com/StandardJun/urop-spot-gt" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="project">
-          <img class="project-hero"
-               src="./images/haptic_hero.png"
-               alt="HAPTIC stiffness map after 10, 20 and 40 presses">
-          <h3>
-            HAPTIC
-            <span class="meta">course team project · team lead · Fall 2026</span>
-          </h3>
-          <p>
-            Simulated robotic palpation for <em>Machine Learning for Mechanical Engineering</em>: FEM contact
-            physics, a hierarchical graph-GP stiffness map and a budget-aware exploration policy find a stiff
-            lesion under an organ surface reconstructed from laparoscopic video (Dice 0.78 with 40 presses,
-            no false positives on lesion-free scenes).
-          </p>
-          <div class="tags">
-            <span class="tag">Gaussian Process</span>
-            <span class="tag">FEM</span>
-            <span class="tag">Active Exploration</span>
-            <span class="tag">Medical Robotics</span>
+          <a class="project-thumb" href="./projects/haptic.html"><img src="./images/haptic_thumb.png" alt="Estimated stiffness map after 40 presses, lesion circled"></a>
+          <div class="project-body">
+            <h3>HAPTIC <span class="meta">course project · team lead · 2026</span></h3>
+            <p>
+              Simulated robotic palpation: press an organ surface a few dozen times and find the stiff lesion
+              underneath. FEM contact model, Gaussian-process stiffness map and an exploration policy that
+              picks the next press.
+            </p>
+            <div class="tags">
+              <span class="tag">Gaussian Process</span><span class="tag">FEM</span><span class="tag">Surgical Robotics</span>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="./projects/haptic.html">Details →</a>
+              <a class="btn" href="https://github.com/StandardJun/haptic" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
-          <div class="btn-group">
-            <a class="btn btn-primary" href="./projects/haptic.html">Details →</a>
-            <a class="btn" href="https://github.com/StandardJun/haptic" target="_blank" rel="noopener">GitHub ↗</a>
+        </article>
+
+        <article class="project">
+          <a class="project-thumb" href="./projects/kih.html"><img src="./images/kih_thumb.png" alt="KIH glove prototype"></a>
+          <div class="project-body">
+            <h3>KIH: Keyboard In my Hand <span class="meta">team lead · 2025–26</span></h3>
+            <p>
+              A pair of gloves with 16 buttons on the finger joints for typing Korean without looking.
+              In a 20-person study, typing speed went from 2.3 to 10.6 WPM over fifteen one-minute trials. I later ran
+              the same layout on camera hand tracking, with no glove.
+            </p>
+            <div class="tags">
+              <span class="tag">Mechatronics</span><span class="tag">Wearable</span><span class="tag">Hand Tracking</span>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="./projects/kih.html">Details →</a>
+              <a class="btn" href="https://github.com/StandardJun/KIH-Keyboard-In-my-Hand" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
@@ -191,7 +180,7 @@
     <section id="leadership">
       <h2>Leadership &amp; Service</h2>
       <ul class="compact">
-        <li><span><strong>President</strong> — <em>Zither</em>, Mechanical Engineering band (vocals &amp; guitar). Led the scaling of the club from small to large.</span><span class="meta">2022 – 2024</span></li>
+        <li><span><strong>President</strong> — <em>Zither</em>, Mechanical Engineering band (vocals &amp; guitar). Grew the club from a small group into a large one.</span><span class="meta">2022 – 2024</span></li>
         <li><span><strong>PR Director</strong> — <em>CISL</em> Presentation Society, 31st cohort</span><span class="meta">2021 – 2022</span></li>
         <li><span><strong>Mentor</strong> — <em>Nanum Classroom</em>, Phronesis Volunteer Corps (led ice-breaking team at Seoya High School camp)</span><span class="meta">Summer 2022</span></li>
         <li><span>Mentee — KOSAF Social Leaders Mentoring (Samsung Electronics · National Intelligence Service mentors)</span><span class="meta">2021, 2023</span></li>
@@ -248,7 +237,7 @@
 
     <section id="photos">
       <h2>Photos</h2>
-      <p class="section-note">A small gallery — portfolio moments and life beyond engineering. To be filled.</p>
+      <p class="section-note">Coming soon.</p>
       <!-- when photos are added, use:
       <div class="photo-grid">
         <div class="photo-item"><img src="./photos/portfolio-01.jpg" alt="caption"></div>

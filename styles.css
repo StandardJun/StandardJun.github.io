@@ -137,23 +137,32 @@ p { margin: 0 0 12px; }
 }
 
 /* Project cards */
-.projects { display: grid; gap: 14px; }
+.projects { display: grid; gap: 12px; }
 .project {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 12px;
   background: var(--card-bg);
-  overflow: hidden;
 }
-.project-hero {
+.project-thumb {
   display: block;
-  width: calc(100% + 36px);
-  margin: -16px -18px 14px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #000;
-  border-bottom: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  align-self: start;
+  aspect-ratio: 4 / 3;
 }
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-body { min-width: 0; }
 .project h3 {
   margin: 0 0 6px;
   font-size: 15.5px;
@@ -186,7 +195,7 @@ p { margin: 0 0 12px; }
 .btn-group {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
   flex-wrap: wrap;
 }
 .btn {
@@ -215,6 +224,27 @@ p { margin: 0 0 12px; }
 .btn-primary:hover {
   background: transparent;
   color: var(--accent);
+}
+
+/* Degree list (education) */
+.degree-list {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 14.5px;
+}
+.degree-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 2px 0;
+}
+.degree-list .note {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
 }
 
 /* Compact list */
@@ -406,5 +436,7 @@ footer {
   .skills-grid { grid-template-columns: 1fr; gap: 2px 0; }
   .skills-grid dt { padding-top: 8px; }
   ul.compact li { flex-direction: column; gap: 2px; }
+  .project { grid-template-columns: 1fr; }
+  .project-thumb { aspect-ratio: 16 / 7; }
   ul.compact li .meta { align-self: flex-start; }
 }
