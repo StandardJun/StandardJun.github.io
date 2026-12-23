@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UROP: Ground Truth for a Legged Robot — Kijun Kim</title>
+  <meta name="description" content="UROP at SNU RPM Lab — per-sensor ground-truth trajectories for a Spot robot from a TLS prior map (PALoc-based).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <a class="back-link" href="../">← Kijun Kim</a>
+
+    <header class="detail-hero">
+      <h1>Ground Truth for a Legged Robot</h1>
+      <div class="meta">UROP · RPM Lab, SNU · Jun – Dec 2026</div>
+    </header>
+
+    <div class="detail-content">
+
+      <img class="detail-hero-img" src="../images/urop_hero.png"
+           alt="System overview: TLS prior map and FAST-LIVO2 odometry feeding the PALoc factor graph; purple boxes mark the parts changed in this work">
+
+      <p>
+        UROP (Undergraduate Research Opportunities Program) project at SNU RPM Lab, advised by
+        Prof. Ayoung Kim and mentored by Wooseong Yang. The goal was a system that produces
+        per-sensor ground-truth trajectories for navigation datasets recorded with a Boston Dynamics
+        Spot (LiDAR, IMU, camera, radar) in multi-floor indoor corridors. The starting point was
+        PALoc, which fuses odometry with scan-to-map registration against a terrestrial laser scan
+        (TLS) of the building in a factor graph. Out of the box it crashed, drifted by metres in
+        corridors, and snapped onto the wrong floor on stairs.
+      </p>
+
+      <h3>What I did</h3>
+      <ul>
+        <li><strong>Found the root cause of the crashes</strong> in the raw data: LiDAR no-return points stored as NaN slipped through range filtering and collapsed voxel downsampling in three different pipelines.</li>
+        <li><strong>Replaced the odometry front-end</strong> with FAST-LIVO2, wrote an adapter for PALoc's input conventions, and ported the PALoc back-end to ROS 2.</li>
+        <li><strong>Added floor-aware guards to the back-end</strong>: the local map is cropped to the current floor, loops between floors are rejected, and map corrections that jump too far are dropped.</li>
+        <li><strong>Chose the initial pose from the whole trajectory</strong> instead of a single scan, which cannot tell positions along a straight corridor apart.</li>
+        <li><strong>Validated without trajectory ground truth</strong>, using the TLS map and radar Doppler speed. The radar check exposed a start-position error on one sequence that I had earlier attributed to odometry slip.</li>
+      </ul>
+      <figure class="figure">
+        <img src="../images/urop_pipeline_detail.png" alt="Detailed pipeline: FAST-LIVO2 front-end with adapter, PALoc back-end with z-crop, loop guard and outlier gate">
+        <figcaption>Front-end (FAST-LIVO2 + adapter) and back-end (PALoc factor graph with the added guards).</figcaption>
+      </figure>
+
+      <h3>Outcome</h3>
+      <p>
+        With these changes, trajectories on all four test sequences line up with the TLS map, including
+        two multi-floor stair sequences on which the original pipeline lost the floor.
+      </p>
+      <p class="section-note">
+        Conditions: the 2025 sequences have no camera, so they ran LiDAR + IMU only; the 2026 sequences ran
+        with the camera on and have no ground-truth trajectory, so they were checked only against the TLS map
+        and radar. Real-time and outdoor operation were not tested.
+      </p>
+
+      <div class="btn-group">
+        <a class="btn" href="../">← Back to profile</a>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Last updated: 2026-12-24</span>
+      <span>© 2026 Kijun Kim</span>
+    </footer>
+
+  </div>
+</body>
+</html>
